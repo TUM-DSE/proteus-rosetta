@@ -1,0 +1,242 @@
+<ENTRY>
+{
+ "thisFile": "/home/atsushi/fpga/rosetta/spam-filter/SgdLR.hw.xo.compile_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Tue Oct 19 17:31:33 2021",
+ "timestampMillis": "1634657493084",
+ "buildStep": {
+  "cmdId": "6daa9b56-6bed-4b9b-84c6-b45cfc8501ca",
+  "name": "v++",
+  "logFile": "/home/atsushi/fpga/rosetta/spam-filter/_x/SgdLR.hw/SgdLR.hw.steps.log",
+  "commandLine": "/tools/Xilinx/Vitis/2021.1/bin/unwrapped/lnx64.o/v++  --vivado.prop \"run.__KERNEL__.{STEPS.SYNTH_DESIGN.ARGS.MORE OPTIONS}={-directive sdx_optimization_effort_high}\" --advanced.misc \"report=type report_timing_summary name impl_report_timing_summary_route_design_summary steps {route_design} runs {impl_1} options {-max_paths 10}\" --advanced.misc \"report=type report_timing_summary name impl_report_timing_summary_post_route_phys_opt_design_summary steps {post_route_phys_opt_design} runs {impl_1} options {-max_paths 10}\" -c -s -t hw -g --kernel SgdLR --platform xilinx_u50_gen3x16_xdma_201920_3 --hls.max_memory_ports all --report system -I/home/atsushi/fpga/rosetta/spam-filter/src/ ./src/ocl/sgd.cpp -o SgdLR.hw.xo ",
+  "args": [
+   "-c",
+   "-s",
+   "-t",
+   "hw",
+   "-g",
+   "--kernel",
+   "SgdLR",
+   "--platform",
+   "xilinx_u50_gen3x16_xdma_201920_3",
+   "--hls.max_memory_ports",
+   "all",
+   "--report",
+   "system",
+   "-I/home/atsushi/fpga/rosetta/spam-filter/src/",
+   "./src/ocl/sgd.cpp",
+   "-o",
+   "SgdLR.hw.xo"
+  ],
+  "iniFiles": [],
+  "cwd": "/home/atsushi/fpga/rosetta/spam-filter"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Tue Oct 19 17:31:33 2021",
+ "timestampMillis": "1634657493085",
+ "status": {
+  "cmdId": "6daa9b56-6bed-4b9b-84c6-b45cfc8501ca",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "Tue Oct 19 17:31:37 2021",
+ "timestampMillis": "1634657497359",
+ "buildSummary": {
+  "hardwarePlatform": "xilinx_u50_gen3x16_xdma_201920_3.xpfm",
+  "hardwareDsa": "hw.xsa",
+  "platformDirectory": "/opt/xilinx/platforms/xilinx_u50_gen3x16_xdma_201920_3",
+  "runtime": "OpenCL",
+  "systemConfig": "Linux",
+  "flow": "BF_COMPILE",
+  "target": "TT_HW",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "SgdLR",
+     "file": "/home/atsushi/fpga/rosetta/spam-filter/SgdLR.hw.xo",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "/home/atsushi/fpga/rosetta/spam-filter/src/ocl/sgd.cpp"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "Vitis V++ Compiler Release 2021.1. SW Build 3246112 on 2021-06-09-14:19:56"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Tue Oct 19 17:31:37 2021",
+ "timestampMillis": "1634657497362",
+ "buildStep": {
+  "cmdId": "869dfed0-38ef-4388-947f-f1456a60c48e",
+  "name": "vitis_hls",
+  "logFile": "/home/atsushi/fpga/rosetta/spam-filter/_x/SgdLR.hw/SgdLR/vitis_hls.log",
+  "commandLine": "vitis_hls -f /home/atsushi/fpga/rosetta/spam-filter/_x/SgdLR.hw/SgdLR/SgdLR.tcl -messageDb vitis_hls.pb",
+  "args": [
+   "vitis_hls",
+   "-f",
+   "/home/atsushi/fpga/rosetta/spam-filter/_x/SgdLR.hw/SgdLR/SgdLR.tcl",
+   "-messageDb",
+   "vitis_hls.pb"
+  ],
+  "iniFiles": [],
+  "cwd": "/home/atsushi/fpga/rosetta/spam-filter"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Tue Oct 19 17:31:37 2021",
+ "timestampMillis": "1634657497362",
+ "status": {
+  "cmdId": "869dfed0-38ef-4388-947f-f1456a60c48e",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Tue Oct 19 17:32:32 2021",
+ "timestampMillis": "1634657552504",
+ "status": {
+  "cmdId": "869dfed0-38ef-4388-947f-f1456a60c48e",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Oct 19 17:32:32 2021",
+ "timestampMillis": "1634657552519",
+ "report": {
+  "path": "/home/atsushi/fpga/rosetta/spam-filter/_x/SgdLR.hw/SgdLR/SgdLR/solution/.autopilot/db/SgdLR.design.xml",
+  "name": "SgdLR",
+  "fileType": "XML",
+  "reportType": "KERNEL_HLS_REPORT",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Oct 19 17:32:32 2021",
+ "timestampMillis": "1634657552520",
+ "report": {
+  "path": "/home/atsushi/fpga/rosetta/spam-filter/_x/SgdLR.hw/SgdLR/SgdLR/solution/.autopilot/db/.message_syn.xml",
+  "name": "SgdLR",
+  "fileType": "XML",
+  "reportType": "KERNEL_HLS_DRC_SYNTHESIS",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Oct 19 17:32:32 2021",
+ "timestampMillis": "1634657552521",
+ "report": {
+  "path": "/home/atsushi/fpga/rosetta/spam-filter/_x/reports/SgdLR.hw/hls_reports/SgdLR_csynth.rpt",
+  "name": "SgdLR",
+  "fileType": "TEXT",
+  "reportType": "KERNEL_HLS_CSYNTH",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Oct 19 17:32:32 2021",
+ "timestampMillis": "1634657552521",
+ "report": {
+  "path": "/home/atsushi/fpga/rosetta/spam-filter/_x/SgdLR.hw/SgdLR/SgdLR/solution/syn/report/SgdLR_csynth.xml",
+  "name": "SgdLR",
+  "fileType": "XML",
+  "reportType": "KERNEL_HLS_CSYNTH",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Oct 19 17:32:32 2021",
+ "timestampMillis": "1634657552576",
+ "report": {
+  "path": "/home/atsushi/fpga/rosetta/spam-filter/_x/reports/SgdLR.hw/system_estimate_SgdLR.hw.xtxt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_SYSTEM_ESTIMATE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Oct 19 17:32:32 2021",
+ "timestampMillis": "1634657552925",
+ "report": {
+  "path": "/home/atsushi/fpga/rosetta/spam-filter/_x/reports/SgdLR.hw/v++_compile_SgdLR.hw_guidance.html",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Oct 19 17:32:32 2021",
+ "timestampMillis": "1634657552926",
+ "report": {
+  "path": "/home/atsushi/fpga/rosetta/spam-filter/_x/v++_compile_SgdLR.hw_guidance.pb",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Tue Oct 19 17:32:32 2021",
+ "timestampMillis": "1634657552927",
+ "status": {
+  "cmdId": "6daa9b56-6bed-4b9b-84c6-b45cfc8501ca",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>

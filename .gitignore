@@ -23,12 +23,11 @@ lib/
 *.xo
 *.info
 *.zip
-*_summary
-*.xclbin
 
 .ipcache/
 _x/
 *.ltx
+*link_summary
 
 GPATH
 GRTAGS

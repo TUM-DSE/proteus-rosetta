@@ -1,0 +1,242 @@
+<ENTRY>
+{
+ "thisFile": "/home/atsushi/fpga/rosetta/digit-recognition/DigitRec.hw.xo.compile_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Tue Oct 19 17:40:51 2021",
+ "timestampMillis": "1634658051867",
+ "buildStep": {
+  "cmdId": "551d14a8-5513-4d6c-baf8-269aac6e7128",
+  "name": "v++",
+  "logFile": "/home/atsushi/fpga/rosetta/digit-recognition/_x/DigitRec.hw/DigitRec.hw.steps.log",
+  "commandLine": "/tools/Xilinx/Vitis/2021.1/bin/unwrapped/lnx64.o/v++  --vivado.prop \"run.__KERNEL__.{STEPS.SYNTH_DESIGN.ARGS.MORE OPTIONS}={-directive sdx_optimization_effort_high}\" --advanced.misc \"report=type report_timing_summary name impl_report_timing_summary_route_design_summary steps {route_design} runs {impl_1} options {-max_paths 10}\" --advanced.misc \"report=type report_timing_summary name impl_report_timing_summary_post_route_phys_opt_design_summary steps {post_route_phys_opt_design} runs {impl_1} options {-max_paths 10}\" -c -s -t hw -g --kernel DigitRec --platform xilinx_u50_gen3x16_xdma_201920_3 --hls.max_memory_ports all --report system -I/home/atsushi/fpga/rosetta/digit-recognition/src/ ./src/ocl/digitrec.cl -o DigitRec.hw.xo ",
+  "args": [
+   "-c",
+   "-s",
+   "-t",
+   "hw",
+   "-g",
+   "--kernel",
+   "DigitRec",
+   "--platform",
+   "xilinx_u50_gen3x16_xdma_201920_3",
+   "--hls.max_memory_ports",
+   "all",
+   "--report",
+   "system",
+   "-I/home/atsushi/fpga/rosetta/digit-recognition/src/",
+   "./src/ocl/digitrec.cl",
+   "-o",
+   "DigitRec.hw.xo"
+  ],
+  "iniFiles": [],
+  "cwd": "/home/atsushi/fpga/rosetta/digit-recognition"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Tue Oct 19 17:40:51 2021",
+ "timestampMillis": "1634658051868",
+ "status": {
+  "cmdId": "551d14a8-5513-4d6c-baf8-269aac6e7128",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "Tue Oct 19 17:40:57 2021",
+ "timestampMillis": "1634658057627",
+ "buildSummary": {
+  "hardwarePlatform": "xilinx_u50_gen3x16_xdma_201920_3.xpfm",
+  "hardwareDsa": "hw.xsa",
+  "platformDirectory": "/opt/xilinx/platforms/xilinx_u50_gen3x16_xdma_201920_3",
+  "runtime": "OpenCL",
+  "systemConfig": "Linux",
+  "flow": "BF_COMPILE",
+  "target": "TT_HW",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "DigitRec",
+     "file": "/home/atsushi/fpga/rosetta/digit-recognition/DigitRec.hw.xo",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "/home/atsushi/fpga/rosetta/digit-recognition/src/ocl/digitrec.cl"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "Vitis V++ Compiler Release 2021.1. SW Build 3246112 on 2021-06-09-14:19:56"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Tue Oct 19 17:40:57 2021",
+ "timestampMillis": "1634658057631",
+ "buildStep": {
+  "cmdId": "92e2445d-9119-43b4-abf9-25b8ec2d95da",
+  "name": "vitis_hls",
+  "logFile": "/home/atsushi/fpga/rosetta/digit-recognition/_x/DigitRec.hw/DigitRec/vitis_hls.log",
+  "commandLine": "vitis_hls -f /home/atsushi/fpga/rosetta/digit-recognition/_x/DigitRec.hw/DigitRec/DigitRec.tcl -messageDb vitis_hls.pb",
+  "args": [
+   "vitis_hls",
+   "-f",
+   "/home/atsushi/fpga/rosetta/digit-recognition/_x/DigitRec.hw/DigitRec/DigitRec.tcl",
+   "-messageDb",
+   "vitis_hls.pb"
+  ],
+  "iniFiles": [],
+  "cwd": "/home/atsushi/fpga/rosetta/digit-recognition"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Tue Oct 19 17:40:57 2021",
+ "timestampMillis": "1634658057632",
+ "status": {
+  "cmdId": "92e2445d-9119-43b4-abf9-25b8ec2d95da",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Tue Oct 19 17:42:38 2021",
+ "timestampMillis": "1634658158664",
+ "status": {
+  "cmdId": "92e2445d-9119-43b4-abf9-25b8ec2d95da",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Oct 19 17:42:38 2021",
+ "timestampMillis": "1634658158682",
+ "report": {
+  "path": "/home/atsushi/fpga/rosetta/digit-recognition/_x/DigitRec.hw/DigitRec/DigitRec/solution/.autopilot/db/DigitRec.design.xml",
+  "name": "DigitRec",
+  "fileType": "XML",
+  "reportType": "KERNEL_HLS_REPORT",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Oct 19 17:42:38 2021",
+ "timestampMillis": "1634658158684",
+ "report": {
+  "path": "/home/atsushi/fpga/rosetta/digit-recognition/_x/DigitRec.hw/DigitRec/DigitRec/solution/.autopilot/db/.message_syn.xml",
+  "name": "DigitRec",
+  "fileType": "XML",
+  "reportType": "KERNEL_HLS_DRC_SYNTHESIS",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Oct 19 17:42:38 2021",
+ "timestampMillis": "1634658158685",
+ "report": {
+  "path": "/home/atsushi/fpga/rosetta/digit-recognition/_x/reports/DigitRec.hw/hls_reports/DigitRec_csynth.rpt",
+  "name": "DigitRec",
+  "fileType": "TEXT",
+  "reportType": "KERNEL_HLS_CSYNTH",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Oct 19 17:42:38 2021",
+ "timestampMillis": "1634658158685",
+ "report": {
+  "path": "/home/atsushi/fpga/rosetta/digit-recognition/_x/DigitRec.hw/DigitRec/DigitRec/solution/syn/report/DigitRec_csynth.xml",
+  "name": "DigitRec",
+  "fileType": "XML",
+  "reportType": "KERNEL_HLS_CSYNTH",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Oct 19 17:42:38 2021",
+ "timestampMillis": "1634658158708",
+ "report": {
+  "path": "/home/atsushi/fpga/rosetta/digit-recognition/_x/reports/DigitRec.hw/system_estimate_DigitRec.hw.xtxt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_SYSTEM_ESTIMATE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Oct 19 17:42:39 2021",
+ "timestampMillis": "1634658159052",
+ "report": {
+  "path": "/home/atsushi/fpga/rosetta/digit-recognition/_x/reports/DigitRec.hw/v++_compile_DigitRec.hw_guidance.html",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Oct 19 17:42:39 2021",
+ "timestampMillis": "1634658159053",
+ "report": {
+  "path": "/home/atsushi/fpga/rosetta/digit-recognition/_x/v++_compile_DigitRec.hw_guidance.pb",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Tue Oct 19 17:42:39 2021",
+ "timestampMillis": "1634658159054",
+ "status": {
+  "cmdId": "551d14a8-5513-4d6c-baf8-269aac6e7128",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>

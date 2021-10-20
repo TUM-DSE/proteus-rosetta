@@ -1,0 +1,242 @@
+<ENTRY>
+{
+ "thisFile": "/home/atsushi/fpga/rosetta/face-detection/face_detect.hw.xo.compile_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Tue Oct 19 17:51:57 2021",
+ "timestampMillis": "1634658717778",
+ "buildStep": {
+  "cmdId": "29e9e083-0217-4849-8309-defffc308189",
+  "name": "v++",
+  "logFile": "/home/atsushi/fpga/rosetta/face-detection/_x/face_detect.hw/face_detect.hw.steps.log",
+  "commandLine": "/tools/Xilinx/Vitis/2021.1/bin/unwrapped/lnx64.o/v++  --vivado.prop \"run.__KERNEL__.{STEPS.SYNTH_DESIGN.ARGS.MORE OPTIONS}={-directive sdx_optimization_effort_high}\" --vivado.param project.writeIntermediateCheckpoints=1 --advanced.misc \"report=type report_utilization name synth_report_utilization_summary steps {synth_design} runs {__KERNEL__} options {}\" --advanced.misc \"report=type report_utilization name impl_report_utilization_init_design_summary steps {init_design} runs {impl_1} options {}\" --advanced.misc \"report=type report_timing_summary name impl_report_timing_summary_init_design_summary steps {init_design} runs {impl_1} options {-max_paths 10}\" --advanced.param \"compiler.reportFailfast=pre_opt_design {__KERNEL_NAMES__} post_opt_design {__OCL_TOP__} post_route_design {__SLR__}\" --advanced.misc \"report=type report_io name impl_report_io_place_design_summary steps {place_design} runs {impl_1} options {}\" --advanced.misc \"report=type report_utilization name impl_report_utilization_place_design_summary steps {place_design} runs {impl_1} options {}\" --advanced.misc \"report=type report_control_sets name impl_report_control_sets_place_design_summary steps {place_design} runs {impl_1} options {-verbose}\" --advanced.misc \"report=type report_timing_summary name impl_report_timing_summary_place_design_summary steps {place_design} runs {impl_1} options {-max_paths 10}\" --advanced.misc \"report=type report_drc name impl_report_drc_route_design_summary steps {route_design} runs {impl_1} options {}\" --advanced.misc \"report=type report_methodology name impl_report_methodology_route_design_summary steps {route_design} runs {impl_1} options {}\" --advanced.misc \"report=type report_power name impl_report_power_route_design_summary steps {route_design} runs {impl_1} options {}\" --advanced.misc \"report=type report_route_status name impl_report_route_status_route_design_summary steps {route_design} runs {impl_1} options {}\" --advanced.misc \"report=type report_timing_summary name impl_report_timing_summary_route_design_summary steps {route_design} runs {impl_1} options {-max_paths 10}\" --advanced.misc \"report=type report_clock_utilization name impl_report_clock_utilization_route_design_summary steps {route_design} runs {impl_1} options {}\" --advanced.misc \"report=type report_bus_skew name impl_report_bus_skew_route_design_summary steps {route_design} runs {impl_1} options {-warn_on_violation}\" --advanced.misc \"report=type report_timing_summary name impl_report_timing_summary_post_route_phys_opt_design_summary steps {post_route_phys_opt_design} runs {impl_1} options {-max_paths 10}\" -c -s -t hw -g --kernel face_detect --platform xilinx_u50_gen3x16_xdma_201920_3 --hls.max_memory_ports all --report_level 2 -I/home/atsushi/fpga/rosetta/face-detection/src/ ./src/ocl/face_detect.cpp -o face_detect.hw.xo ",
+  "args": [
+   "-c",
+   "-s",
+   "-t",
+   "hw",
+   "-g",
+   "--kernel",
+   "face_detect",
+   "--platform",
+   "xilinx_u50_gen3x16_xdma_201920_3",
+   "--hls.max_memory_ports",
+   "all",
+   "--report_level",
+   "2",
+   "-I/home/atsushi/fpga/rosetta/face-detection/src/",
+   "./src/ocl/face_detect.cpp",
+   "-o",
+   "face_detect.hw.xo"
+  ],
+  "iniFiles": [],
+  "cwd": "/home/atsushi/fpga/rosetta/face-detection"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Tue Oct 19 17:51:57 2021",
+ "timestampMillis": "1634658717778",
+ "status": {
+  "cmdId": "29e9e083-0217-4849-8309-defffc308189",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "Tue Oct 19 17:52:02 2021",
+ "timestampMillis": "1634658722512",
+ "buildSummary": {
+  "hardwarePlatform": "xilinx_u50_gen3x16_xdma_201920_3.xpfm",
+  "hardwareDsa": "hw.xsa",
+  "platformDirectory": "/opt/xilinx/platforms/xilinx_u50_gen3x16_xdma_201920_3",
+  "runtime": "OpenCL",
+  "systemConfig": "Linux",
+  "flow": "BF_COMPILE",
+  "target": "TT_HW",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "face_detect",
+     "file": "/home/atsushi/fpga/rosetta/face-detection/face_detect.hw.xo",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "/home/atsushi/fpga/rosetta/face-detection/src/ocl/face_detect.cpp"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "Vitis V++ Compiler Release 2021.1. SW Build 3246112 on 2021-06-09-14:19:56"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Tue Oct 19 17:52:02 2021",
+ "timestampMillis": "1634658722516",
+ "buildStep": {
+  "cmdId": "4c5110bf-da2a-494b-b3f1-baf55f4ede97",
+  "name": "vitis_hls",
+  "logFile": "/home/atsushi/fpga/rosetta/face-detection/_x/face_detect.hw/face_detect/vitis_hls.log",
+  "commandLine": "vitis_hls -f /home/atsushi/fpga/rosetta/face-detection/_x/face_detect.hw/face_detect/face_detect.tcl -messageDb vitis_hls.pb",
+  "args": [
+   "vitis_hls",
+   "-f",
+   "/home/atsushi/fpga/rosetta/face-detection/_x/face_detect.hw/face_detect/face_detect.tcl",
+   "-messageDb",
+   "vitis_hls.pb"
+  ],
+  "iniFiles": [],
+  "cwd": "/home/atsushi/fpga/rosetta/face-detection"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Tue Oct 19 17:52:02 2021",
+ "timestampMillis": "1634658722516",
+ "status": {
+  "cmdId": "4c5110bf-da2a-494b-b3f1-baf55f4ede97",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Tue Oct 19 18:00:16 2021",
+ "timestampMillis": "1634659216197",
+ "status": {
+  "cmdId": "4c5110bf-da2a-494b-b3f1-baf55f4ede97",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Oct 19 18:00:16 2021",
+ "timestampMillis": "1634659216243",
+ "report": {
+  "path": "/home/atsushi/fpga/rosetta/face-detection/_x/face_detect.hw/face_detect/face_detect/solution/.autopilot/db/face_detect.design.xml",
+  "name": "face_detect",
+  "fileType": "XML",
+  "reportType": "KERNEL_HLS_REPORT",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Oct 19 18:00:16 2021",
+ "timestampMillis": "1634659216244",
+ "report": {
+  "path": "/home/atsushi/fpga/rosetta/face-detection/_x/face_detect.hw/face_detect/face_detect/solution/.autopilot/db/.message_syn.xml",
+  "name": "face_detect",
+  "fileType": "XML",
+  "reportType": "KERNEL_HLS_DRC_SYNTHESIS",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Oct 19 18:00:16 2021",
+ "timestampMillis": "1634659216245",
+ "report": {
+  "path": "/home/atsushi/fpga/rosetta/face-detection/_x/reports/face_detect.hw/hls_reports/face_detect_csynth.rpt",
+  "name": "face_detect",
+  "fileType": "TEXT",
+  "reportType": "KERNEL_HLS_CSYNTH",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Oct 19 18:00:16 2021",
+ "timestampMillis": "1634659216245",
+ "report": {
+  "path": "/home/atsushi/fpga/rosetta/face-detection/_x/face_detect.hw/face_detect/face_detect/solution/syn/report/face_detect_csynth.xml",
+  "name": "face_detect",
+  "fileType": "XML",
+  "reportType": "KERNEL_HLS_CSYNTH",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Oct 19 18:00:16 2021",
+ "timestampMillis": "1634659216274",
+ "report": {
+  "path": "/home/atsushi/fpga/rosetta/face-detection/_x/reports/face_detect.hw/system_estimate_face_detect.hw.xtxt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "GLOBAL_SYSTEM_ESTIMATE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Oct 19 18:00:16 2021",
+ "timestampMillis": "1634659216852",
+ "report": {
+  "path": "/home/atsushi/fpga/rosetta/face-detection/_x/reports/face_detect.hw/v++_compile_face_detect.hw_guidance.html",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Oct 19 18:00:16 2021",
+ "timestampMillis": "1634659216853",
+ "report": {
+  "path": "/home/atsushi/fpga/rosetta/face-detection/_x/v++_compile_face_detect.hw_guidance.pb",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Tue Oct 19 18:00:16 2021",
+ "timestampMillis": "1634659216854",
+ "status": {
+  "cmdId": "29e9e083-0217-4849-8309-defffc308189",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
