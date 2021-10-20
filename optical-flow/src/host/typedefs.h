@@ -52,7 +52,8 @@ typedef struct{
 #ifdef OCL
   #include <string>
   // change the target device here
-  const std::string TARGET_DEVICE = "xilinx_aws-vu9p-f1-04261818_dynamic_5_0";
+  // const std::string TARGET_DEVICE = "xilinx_aws-vu9p-f1-04261818_dynamic_5_0";
+  const std::string TARGET_DEVICE = "xilinx_u50_gen3x16_xdma_201920_3";
 #endif
 
 #endif

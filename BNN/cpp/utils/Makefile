@@ -1,5 +1,8 @@
 include ../Makefile.inc
 
+CFLAGS:=$(CFLAGS) -I/opt/xilinx/xrt/include/ -I/tools/Xilinx/Vivado/2021.1/include 
+LDFLAGS:=$(LDFLAGS) -L/opt/xilinx/xrt/lib/ -L/tools/Xilinx/Vivado/2021.1/lib 
+
 # HDR are pure headers
 HDR=Debug.h BitVector.h QuantizeParams.h Layers.h Typedefs.h
 # OBJ must include a .cpp and .h with same name

@@ -9,7 +9,9 @@
 #include "host/typedefs.h"
 
 // use HLS video library
-#include <hls_video.h>
+// #include <hls_video.h>
+#include <assert.h>
+#include <common/xf_video_mem.hpp>
 
 // define these constants so they can be used in pragma
 const int max_width = MAX_WIDTH; 
@@ -28,7 +30,7 @@ void gradient_xy_calc(input_t frame[MAX_HEIGHT][MAX_WIDTH],
   #pragma HLS array_partition variable=smallbuf complete dim=0
   
   // window buffer
-  hls::Window<5,5,input_t> window;
+  xf::cv::Window<5,5,input_t> window;
 
   const int GRAD_WEIGHTS[] =  {1,-8,0,8,-1};
 
@@ -100,9 +102,10 @@ void gradient_xy_calc(input_t frame[MAX_HEIGHT][MAX_WIDTH],
 }
 
 // calculate gradient in the z direction
-void gradient_z_calc(input_t frame1[MAX_HEIGHT][MAX_WIDTH], 
+void gradient_z_calc(
+    input_t frame1[MAX_HEIGHT][MAX_WIDTH], 
     input_t frame2[MAX_HEIGHT][MAX_WIDTH], 
-    input_t frame3[MAX_HEIGHT][MAX_WIDTH], 
+    // input_t frame3[MAX_HEIGHT][MAX_WIDTH], 
     input_t frame4[MAX_HEIGHT][MAX_WIDTH], 
     input_t frame5[MAX_HEIGHT][MAX_WIDTH], 
     pixel_t gradient_z[MAX_HEIGHT][MAX_WIDTH])
@@ -113,11 +116,8 @@ void gradient_z_calc(input_t frame1[MAX_HEIGHT][MAX_WIDTH],
     GRAD_Z_INNER: for(int c=0; c<MAX_WIDTH; c++)
     {
       #pragma HLS pipeline II=1
-      gradient_z[r][c] =((pixel_t)(frame1[r][c]*GRAD_WEIGHTS[0] 
-                        + frame2[r][c]*GRAD_WEIGHTS[1]
-                        + frame3[r][c]*GRAD_WEIGHTS[2]
-                        + frame4[r][c]*GRAD_WEIGHTS[3]
-                        + frame5[r][c]*GRAD_WEIGHTS[4]))/12;
+      // gradient_z[r][c] = ((pixel_t)(frame1[r][c]*GRAD_WEIGHTS[0] + frame2[r][c]*GRAD_WEIGHTS[1] + frame3[r][c]*GRAD_WEIGHTS[2] + frame4[r][c]*GRAD_WEIGHTS[3] + frame5[r][c]*GRAD_WEIGHTS[4]))/12;
+      gradient_z[r][c] = ((pixel_t)(frame1[r][c]*GRAD_WEIGHTS[0] + frame2[r][c]*GRAD_WEIGHTS[1] + frame4[r][c]*GRAD_WEIGHTS[3] + frame5[r][c]*GRAD_WEIGHTS[4]))/12;
     }
   }
 }
@@ -128,7 +128,7 @@ void gradient_weight_y(pixel_t gradient_x[MAX_HEIGHT][MAX_WIDTH],
     pixel_t gradient_z[MAX_HEIGHT][MAX_WIDTH],
     gradient_t filt_grad[MAX_HEIGHT][MAX_WIDTH])
 {
-  hls::LineBuffer<7,MAX_WIDTH,gradient_t> buf;
+  xf::cv::LineBuffer<7,MAX_WIDTH,gradient_t> buf;
 
   const pixel_t GRAD_FILTER[] = {0.0755, 0.133, 0.1869, 0.2903, 0.1869, 0.133, 0.0755};
   GRAD_WEIGHT_Y_OUTER: for(int r=0; r<MAX_HEIGHT+3; r++)
@@ -183,7 +183,7 @@ void gradient_weight_y(pixel_t gradient_x[MAX_HEIGHT][MAX_WIDTH],
 void gradient_weight_x(gradient_t y_filt[MAX_HEIGHT][MAX_WIDTH],
                        gradient_t filt_grad[MAX_HEIGHT][MAX_WIDTH])
 {
-  hls::Window<1,7,gradient_t> buf;
+  xf::cv::Window<1,7,gradient_t> buf;
   const pixel_t GRAD_FILTER[] = {0.0755, 0.133, 0.1869, 0.2903, 0.1869, 0.133, 0.0755};
   GRAD_WEIGHT_X_OUTER: for(int r=0; r<MAX_HEIGHT; r++)
   {
@@ -255,7 +255,7 @@ void outer_product(gradient_t gradient[MAX_HEIGHT][MAX_WIDTH],
 void tensor_weight_y(outer_t outer[MAX_HEIGHT][MAX_WIDTH],
                      tensor_t tensor_y[MAX_HEIGHT][MAX_WIDTH])
 {
-  hls::LineBuffer<3,MAX_WIDTH,outer_t> buf;
+  xf::cv::LineBuffer<3,MAX_WIDTH,outer_t> buf;
   const pixel_t TENSOR_FILTER[] = {0.3243, 0.3513, 0.3243};
   TENSOR_WEIGHT_Y_OUTER: for(int r=0; r<MAX_HEIGHT+1; r++)
   {
@@ -305,7 +305,7 @@ void tensor_weight_y(outer_t outer[MAX_HEIGHT][MAX_WIDTH],
 void tensor_weight_x(tensor_t tensor_y[MAX_HEIGHT][MAX_WIDTH],
                      tensor_t tensor[MAX_HEIGHT][MAX_WIDTH])
 {
-  hls::Window<1,3,tensor_t> buf;
+  xf::cv::Window<1,3,tensor_t> buf;
   const pixel_t TENSOR_FILTER[] = {0.3243, 0.3513, 0.3243};
   //const float TENSOR_FILTER[] = {0.3243, 0.3513, 0.3243};
   TENSOR_WEIGHT_X_OUTER: for(int r=0; r<MAX_HEIGHT; r++)
@@ -444,11 +444,12 @@ extern "C"
     //Need to duplicate frame3 for the two calculations
     static input_t frame3_a[MAX_HEIGHT][MAX_WIDTH];
     #pragma HLS STREAM variable=frame3_a depth=default_depth
-    static input_t frame3_b[MAX_HEIGHT][MAX_WIDTH];
-    #pragma HLS STREAM variable=frame3_b depth=default_depth
+    // static input_t frame3_b[MAX_HEIGHT][MAX_WIDTH];
+    // #pragma HLS STREAM variable=frame3_b depth=default_depth
 
     // stream in and organize the inputs
     static frames_t buf;
+    static frames_t buf2;
     FRAMES_CP_OUTER: for (int r=0; r<MAX_HEIGHT; r++) 
     {
       FRAMES_CP_INNER: for (int c=0; c<MAX_WIDTH; c++) 
@@ -461,7 +462,7 @@ extern "C"
         frame1_a[r][c] = ((input_t)(buf(7 ,  0)) >> 8);
         frame2_a[r][c] = ((input_t)(buf(15,  8)) >> 8);
         frame3_a[r][c] = ((input_t)(buf(23, 16)) >> 8);
-        frame3_b[r][c] = ((input_t)(buf(23, 16)) >> 8);
+        // frame3_b[r][c] = ((input_t)(buf(23, 16)) >> 8);
         frame4_a[r][c] = ((input_t)(buf(31, 24)) >> 8);
         frame5_a[r][c] = ((input_t)(buf(39, 32)) >> 8);
       }
@@ -469,7 +470,12 @@ extern "C"
 
     // compute
     gradient_xy_calc(frame3_a, gradient_x, gradient_y);
-    gradient_z_calc(frame1_a, frame2_a, frame3_b, frame4_a, frame5_a, gradient_z);
+    /* 
+     * As frame3_b is multiplied by 0 in gradient_z_calc(), The data are not consumed by anyone. 
+     * frame3_b must be removed from the arguments, otherwise, we would get an error. 
+     * */
+    // gradient_z_calc(frame1_a, frame2_a, frame3_b, frame4_a, frame5_a, gradient_z);
+    gradient_z_calc(frame1_a, frame2_a, frame4_a, frame5_a, gradient_z);
     gradient_weight_y(gradient_x, gradient_y, gradient_z, y_filtered);
     gradient_weight_x(y_filtered, filtered_gradient);
     outer_product(filtered_gradient, out_product);

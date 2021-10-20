@@ -1,7 +1,7 @@
 include ../Makefile.inc
 
-CFLAGS:=-I../utils $(CFLAGS)
-LDFLAGS:=-L../utils -L../minizip -lCraftUtils $(LDFLAGS)
+CFLAGS:=-I../utils $(CFLAGS) -I/opt/xilinx/xrt/include/ -I/tools/Xilinx/Vivado/2021.1/include 
+LDFLAGS:=-L../utils -L../minizip -lCraftUtils $(LDFLAGS) -L/opt/xilinx/xrt/lib/ -L/tools/Xilinx/Vivado/2021.1/lib 
 
 # HDR are pure headers
 HDR=

@@ -2,7 +2,7 @@
 #define ACCEL_ACCEL_H
 
 #include <cstddef>
-#include <hls_video.h>
+// #include <hls_video.h>
 #include <hls_stream.h>
 #include <stdlib.h>   // include this before sds_lib.h for size_t
 

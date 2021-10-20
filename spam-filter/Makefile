@@ -19,7 +19,8 @@ SW_KERNEL_SRC = ./src/sw/sgd_sw.cpp
 SW_KERNEL_H = ./src/host/typedefs.h
 
 # Set opencl kernel arguments
-OCL_KERNEL_ARGS = --max_memory_ports all --report system -I$(shell pwd)/src/
+# OCL_KERNEL_ARGS = --max_memory_ports all --report system -I$(shell pwd)/src/
+OCL_KERNEL_ARGS = --hls.max_memory_ports all --report system -I$(shell pwd)/src/
 
 #-------------------------
 # Leave the rest to harness

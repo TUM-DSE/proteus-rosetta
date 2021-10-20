@@ -1,13 +1,19 @@
-# ======================================== Check Xilinx SDX Environment Settings ================================================== #
-ifndef XILINX_SDX
-  $(error Environment variable XILINX_SDX is required and should point to SDx install area)
+# ======================================== Check Xilinx Vitis Environment Settings ================================================== #
+ifndef XILINX_VITIS
+  $(error Environment variable XILINX_VITIS is required and should point to SDx install area)
+endif
+
+ifndef XILINX_XRT
+  $(error Environment variable XILINX_XRT is required and should point to SDx install area)
 endif
 
 # =============================================== Tools Used in Rosetta =========================================================== #
 
 # sdaccel tools
-OCL_CXX   = xcpp
-XOCC      = xocc
+# OCL_CXX   = xcpp
+# XOCC      = xocc
+OCL_CXX   = g++
+XOCC      = v++
 
 # sdsoc tools
 SDSXX     = sds++
@@ -19,7 +25,7 @@ SW_CXX = g++
 
 # Set Default OpenCL device and platform
 USR_PLATFORM = n
-OCL_DEVICE = xilinx:adm-pcie-7v3:1ddr:3.0
+# OCL_DEVICE = xilinx:adm-pcie-7v3:1ddr:3.0
 OCL_PLATFORM = one_of_default_platforms
 
 # Check if the user specified opencl platform
@@ -46,8 +52,10 @@ else
 endif
 
 # OpenCL runtime Libraries
-OPENCL_INC = $(XILINX_XRT)/include/
+OPENCL_INC = $(XILINX_XRT)/include/ 
 OPENCL_LIB = $(XILINX_XRT)/lib/
+VITIS_INC = $(XILINX_VITIS)/include/
+VITIS_LIB = $(XILINX_VITIS)/lib/
 
 # opencl harness files
 OCL_HARNESS_DIR     = ../harness/ocl_src
@@ -55,10 +63,12 @@ OCL_HARNESS_SRC_CPP = $(OCL_HARNESS_DIR)/CLKernel.cpp $(OCL_HARNESS_DIR)/CLMemOb
 OCL_HARNESS_SRC_H   = $(OCL_HARNESS_DIR)/CLKernel.h   $(OCL_HARNESS_DIR)/CLMemObj.h   $(OCL_HARNESS_DIR)/CLWorld.h
 
 # host compilation flags
-OCL_HOST_FLAGS = -DOCL -g -lxilinxopencl -I$(OPENCL_INC) $(HOST_INC) -L$(OPENCL_LIB) $(HOST_LIB) -I$(OCL_HARNESS_DIR)
+# OCL_HOST_FLAGS = -DOCL -g -lxilinxopencl -I$(OPENCL_INC) $(HOST_INC) -L$(OPENCL_LIB) $(HOST_LIB) -I$(OCL_HARNESS_DIR)
+OCL_HOST_FLAGS = -DOCL -g -I$(OPENCL_INC) -I$(VITIS_INC) $(HOST_INC) -L$(OPENCL_LIB) -L$(VITIS_LIB) $(HOST_LIB) -I$(OCL_HARNESS_DIR)
 
 # xclbin compilation flags
-XCLBIN_FLAGS = -s -t $(OCL_TARGET) -g
+# XCLBIN_FLAGS = -s -t $(OCL_TARGET) -g
+XCLBIN_FLAGS = -t $(OCL_TARGET)
 
 ifneq ($(KERNEL_TYPE),ocl)
   XCLBIN_FLAGS += --kernel $(KERNEL_NAME)
@@ -117,12 +127,17 @@ SW_EXE = $(KERNEL_NAME)_sw.exe
 
 all: sw
 
+.PHONY: host
+host: $(OCL_HOST_EXE) 
+
 # ocl rules
 ocl: $(OCL_HOST_EXE) $(XCLBIN)
+# ocl: $(OCL_HOST_EXE)
+# ocl: $(XCLBIN)
 
 # ocl secondary rule: host executable
 $(OCL_HOST_EXE): $(HOST_SRC_CPP) $(HOST_SRC_H) $(OCL_HARNESS_SRC_CPP) $(OCL_HARNESS_SRC_H) $(DATA)
-	$(OCL_CXX) $(OCL_HOST_FLAGS) -o $@ $(HOST_SRC_CPP) $(OCL_HARNESS_SRC_CPP) 
+	$(OCL_CXX) $(OCL_HOST_FLAGS) -o $@ $(HOST_SRC_CPP) $(OCL_HARNESS_SRC_CPP) -lOpenCL
 
 # ocl secondary rule: xclbin 
 $(XCLBIN): $(XO)

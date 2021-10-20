@@ -20,7 +20,8 @@ SW_KERNEL_SRC = ./src/sw/face_detect_sw.cpp
 SW_KERNEL_H = ./src/host/typedefs.h ./src/sw/*.h
 
 # Set opencl kernel arguments
-OCL_KERNEL_ARGS = --max_memory_ports all --report_level 2 -I$(shell pwd)/src/
+# OCL_KERNEL_ARGS = --max_memory_ports all --report_level 2 -I$(shell pwd)/src/
+OCL_KERNEL_ARGS = --hls.max_memory_ports all --report_level 2 -I$(shell pwd)/src/
 
 #-------------------------
 # Leave the rest to harness
