@@ -1,11 +1,11 @@
 # ======================================== Check Xilinx Vitis Environment Settings ================================================== #
 ifndef XILINX_VITIS
 #  $(error Environment variable XILINX_VITIS is required and should point to SDx install area)
-	echo "Warning: Environment variable XILINX_VITIS is required for hardware compilation"
+  echo "Warning: Environment variable XILINX_VITIS is required for hardware compilation"
 endif
 
 ifndef XILINX_XRT
-	$(error Environment variable XILINX_XRT is required and should point to SDx install area)
+  $(error Environment variable XILINX_XRT is required and should point to SDx install area)
 endif
 
 # =============================================== Tools Used in Rosetta =========================================================== #
