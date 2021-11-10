@@ -1,10 +1,11 @@
 # ======================================== Check Xilinx Vitis Environment Settings ================================================== #
 ifndef XILINX_VITIS
-  $(error Environment variable XILINX_VITIS is required and should point to SDx install area)
+#  $(error Environment variable XILINX_VITIS is required and should point to SDx install area)
+	echo "Warning: Environment variable XILINX_VITIS is required for hardware compilation"
 endif
 
 ifndef XILINX_XRT
-  $(error Environment variable XILINX_XRT is required and should point to SDx install area)
+	$(error Environment variable XILINX_XRT is required and should point to SDx install area)
 endif
 
 # =============================================== Tools Used in Rosetta =========================================================== #
@@ -54,8 +55,8 @@ endif
 # OpenCL runtime Libraries
 OPENCL_INC = $(XILINX_XRT)/include/ 
 OPENCL_LIB = $(XILINX_XRT)/lib/
-VITIS_INC = $(XILINX_VITIS)/include/
-VITIS_LIB = $(XILINX_VITIS)/lib/
+# VITIS_INC = $(XILINX_VITIS)/include/
+# VITIS_LIB = $(XILINX_VITIS)/lib/
 
 # opencl harness files
 OCL_HARNESS_DIR     = ../harness/ocl_src
@@ -64,7 +65,8 @@ OCL_HARNESS_SRC_H   = $(OCL_HARNESS_DIR)/CLKernel.h   $(OCL_HARNESS_DIR)/CLMemOb
 
 # host compilation flags
 # OCL_HOST_FLAGS = -DOCL -g -lxilinxopencl -I$(OPENCL_INC) $(HOST_INC) -L$(OPENCL_LIB) $(HOST_LIB) -I$(OCL_HARNESS_DIR)
-OCL_HOST_FLAGS = -DOCL -g -I$(OPENCL_INC) -I$(VITIS_INC) $(HOST_INC) -L$(OPENCL_LIB) -L$(VITIS_LIB) $(HOST_LIB) -I$(OCL_HARNESS_DIR)
+# OCL_HOST_FLAGS = -DOCL -g -I$(OPENCL_INC) -I$(VITIS_INC) $(HOST_INC) -L$(OPENCL_LIB) -L$(VITIS_LIB) $(HOST_LIB) -I$(OCL_HARNESS_DIR)
+OCL_HOST_FLAGS = -DOCL -g -I$(OPENCL_INC) $(HOST_INC) -L$(OPENCL_LIB) $(HOST_LIB) -I$(OCL_HARNESS_DIR)
 
 # xclbin compilation flags
 # XCLBIN_FLAGS = -s -t $(OCL_TARGET) -g

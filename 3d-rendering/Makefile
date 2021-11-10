@@ -7,8 +7,11 @@ HOST_SRC_H   = ./src/host/utils.h ./src/host/check_result.h ./src/host/typedefs.
 DATA         = 
 
 # Set host code include paths
-HOST_INC = -I$(XILINX_VIVADO)/include
-HOST_LIB = -L$(XILINX_VIVADO)/lib
+# HOST_INC = -I$(XILINX_VIVADO)/include
+# HOST_LIB = -L$(XILINX_VIVADO)/lib
+HOST_INC = -I../vivado-headers
+HOST_LIB = 
+
 
 # Set kernel file
 OCL_KERNEL_SRC = ./src/ocl/rendering.cpp
