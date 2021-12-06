@@ -1,0 +1,18 @@
+--- ../3d-rendering/src/host/check_result.cpp	2021-10-20 16:30:28.475715273 +0200
++++ /home/atsushi/unikernel/funky-os/examples/Rosetta/3d-rendering/check_result.cpp	2021-11-15 10:58:40.267927149 +0100
+@@ -37,9 +37,13 @@ void check_results(bit8 output[MAX_X][MA
+   #endif
+ 
+   // print result
++  // IncludeOS does not support file writes. 
+   std::ofstream ofile;
+-  ofile.open("outputs.txt");
+-  if (ofile.is_open())
++  // ofile.open("output.txt");
++  bool print_result=false;
++
++  // if (ofile.is_open())
++  if (print_result)
+   {
+     ofile << "Image After Rendering: \n";
+     for (int j = MAX_X - 1; j >= 0; j -- )

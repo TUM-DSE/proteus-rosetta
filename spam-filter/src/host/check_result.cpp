@@ -84,18 +84,24 @@ double computeErrorRate(
 // check results
 void check_results(FeatureType* param_vector, DataType* data_points, LabelType* labels)
 {
-  std::ofstream ofile;
-  ofile.open("output.txt");
-  if (ofile.is_open())
+  // std::ofstream ofile;
+  // ofile.open("output.txt");
+  bool print_result=true;
+  // if (ofile.is_open())
+  if (print_result)
   {
-    ofile << "\nmain parameter vector: \n";
+    // ofile << "\nmain parameter vector: \n";
+    std::cout << "\nmain parameter vector: \n";
     for(int i = 0; i < 30; i ++ )
     #ifndef SW
-      ofile << "m[" << i << "]: " << param_vector[i].to_float() << " | ";
+      // ofile << "m[" << i << "]: " << param_vector[i].to_float() << " | ";
+      std::cout << "m[" << i << "]: " << param_vector[i].to_float() << " | ";
     #else
       ofile << "m[" << i << "]: " << param_vector[i] << " | ";
+      std::cout << "m[" << i << "]: " << param_vector[i] << " | ";
     #endif
-    ofile << std::endl;
+    // ofile << std::endl;
+    std::cout << std::endl;
 
     // Initialize benchmark variables
     double training_tpr = 0.0;
@@ -130,12 +136,18 @@ void check_results(FeatureType* param_vector, DataType* data_points, LabelType* 
     testing_fpr *= 100.0;
     testing_error *= 100.0;
 
-    ofile << "Training TPR: " << training_tpr << std::endl; 
-    ofile << "Training FPR: " << training_fpr << std::endl; 
-    ofile << "Training Error: " << training_error << std::endl; 
-    ofile << "Testing TPR: " << testing_tpr << std::endl; 
-    ofile << "Testing FPR: " << testing_fpr << std::endl; 
-    ofile << "Testing Error: " << testing_error << std::endl; 
+    // ofile << "Training TPR: " << training_tpr << std::endl; 
+    // ofile << "Training FPR: " << training_fpr << std::endl; 
+    // ofile << "Training Error: " << training_error << std::endl; 
+    // ofile << "Testing TPR: " << testing_tpr << std::endl; 
+    // ofile << "Testing FPR: " << testing_fpr << std::endl; 
+    // ofile << "Testing Error: " << testing_error << std::endl; 
+    std::cout << "Training TPR: " << training_tpr << std::endl; 
+    std::cout << "Training FPR: " << training_fpr << std::endl; 
+    std::cout << "Training Error: " << training_error << std::endl; 
+    std::cout << "Testing TPR: " << testing_tpr << std::endl; 
+    std::cout << "Testing FPR: " << testing_fpr << std::endl; 
+    std::cout << "Testing Error: " << testing_error << std::endl; 
   }
   else
   {

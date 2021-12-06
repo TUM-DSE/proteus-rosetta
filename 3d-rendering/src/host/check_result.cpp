@@ -38,8 +38,11 @@ void check_results(bit8 output[MAX_X][MAX_Y])
 
   // print result
   std::ofstream ofile;
-  ofile.open("outputs.txt");
-  if (ofile.is_open())
+  // ofile.open("outputs.txt");
+  bool print_result=false;
+
+  // if (ofile.is_open())
+  if (print_result)
   {
     ofile << "Image After Rendering: \n";
     for (int j = MAX_X - 1; j >= 0; j -- )

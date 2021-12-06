@@ -52,7 +52,7 @@ void check_results(velocity_t output[MAX_HEIGHT][MAX_WIDTH], CFloatImage refFlow
     }
   }
 
-  WriteFlowFile(outFlow, outFile.c_str());
+  // WriteFlowFile(outFlow, outFile.c_str());
 
   double accum_error = 0;
   int num_pix = 0;
@@ -81,12 +81,15 @@ void check_results(velocity_t output[MAX_HEIGHT][MAX_WIDTH], CFloatImage refFlow
   }
 
   double avg_error = accum_error / num_pix;
-  std::ofstream ofile;
-  ofile.open("output.txt");
-  if (ofile.is_open())
+  // std::ofstream ofile;
+  // ofile.open("output.txt");
+  bool write_result=true;
+  // if (ofile.is_open())
+  if (write_result)
   {
-    ofile << "Average error: " << avg_error << " degrees" << std::endl;
-    ofile.close();
+    // ofile << "Average error: " << avg_error << " degrees" << std::endl;
+    std::cout << "Average error: " << avg_error << " degrees" << std::endl;
+    // ofile.close();
   }
   else
   {

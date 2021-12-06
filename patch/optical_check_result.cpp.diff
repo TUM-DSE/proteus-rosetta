@@ -1,0 +1,32 @@
+--- ../optical-flow/src/host/check_result.cpp	2021-10-20 16:30:28.655715228 +0200
++++ /home/atsushi/unikernel/funky-os/examples/Rosetta/optical-flow/check_result.cpp	2021-11-15 10:58:40.283927128 +0100
+@@ -52,7 +53,7 @@ void check_results(velocity_t output[MAX
+     }
+   }
+ 
+-  WriteFlowFile(outFlow, outFile.c_str());
++  // WriteFlowFile(outFlow, outFile.c_str());
+ 
+   double accum_error = 0;
+   int num_pix = 0;
+@@ -81,12 +82,15 @@ void check_results(velocity_t output[MAX
+   }
+ 
+   double avg_error = accum_error / num_pix;
+-  std::ofstream ofile;
+-  ofile.open("output.txt");
+-  if (ofile.is_open())
++  // std::ofstream ofile;
++  // ofile.open("output.txt");
++  bool write_result=true;
++  // if (ofile.is_open())
++  if (write_result)
+   {
+-    ofile << "Average error: " << avg_error << " degrees" << std::endl;
+-    ofile.close();
++    // ofile << "Average error: " << avg_error << " degrees" << std::endl;
++    std::cout << "Average error: " << avg_error << " degrees" << std::endl;
++    // ofile.close();
+   }
+   else
+   {
