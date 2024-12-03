@@ -22,7 +22,7 @@ SW_KERNEL_SRC = ./src/sw/rendering_sw.cpp
 SW_KERNEL_H = ./src/host/typedefs.h ./src/sw/rendering_sw.h
 
 # Set opencl kernel arguments
-OCL_KERNEL_ARGS = --max_memory_ports all --report_level 2 -I$(shell pwd)/src/
+OCL_KERNEL_ARGS = --hls.max_memory_ports all --report_level 2 -I$(shell pwd)/src/ --config $(shell pwd)/link.cfg
 
 #-------------------------
 # Leave the rest to harness

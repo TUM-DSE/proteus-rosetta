@@ -10,7 +10,7 @@ DATA         =
 # Set host code include paths
 # HOST_INC = -I$(XILINX_VIVADO)/include -I./imageLib
 # HOST_LIB =  -L$(XILINX_VIVADO)/lib
-HOST_INC = -I../vivado-headers -I./imageLib
+HOST_INC = -I../vivado-headers -I./imageLib 
 HOST_LIB = 
 
 # Set kernel file
@@ -23,7 +23,7 @@ SW_KERNEL_H = ./src/host/typedefs.h ./src/sw/optical_flow_sw.h
 
 # Set opencl kernel arguments
 # OCL_KERNEL_ARGS = --max_memory_ports all --report system -I$(shell pwd)/src/
-OCL_KERNEL_ARGS = --hls.max_memory_ports all --report system -I$(shell pwd)/src/ -I/tools/Xilinx/Vitis_Libraries/vision/L1/include
+OCL_KERNEL_ARGS = --hls.max_memory_ports all --report system -I$(shell pwd)/src/ -I/tools/Xilinx/Vitis_Libraries/vision/L1/include -I$(XILINX_VIVADO)/include --config $(shell pwd)/link.cfg
 
 #-------------------------
 # Leave the rest to harness

@@ -11,7 +11,7 @@
 // use HLS video library
 // #include <hls_video.h>
 #include <assert.h>
-#include <common/xf_video_mem.hpp>
+#include <multimediaIps/xf_video_mem.hpp>
 
 // define these constants so they can be used in pragma
 const int max_width = MAX_WIDTH; 

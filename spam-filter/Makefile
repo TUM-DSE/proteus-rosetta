@@ -22,7 +22,7 @@ SW_KERNEL_H = ./src/host/typedefs.h
 
 # Set opencl kernel arguments
 # OCL_KERNEL_ARGS = --max_memory_ports all --report system -I$(shell pwd)/src/
-OCL_KERNEL_ARGS = --hls.max_memory_ports all --report system -I$(shell pwd)/src/
+OCL_KERNEL_ARGS = --hls.max_memory_ports all --report system -I$(shell pwd)/src/ --config $(shell pwd)/link.cfg
 
 #-------------------------
 # Leave the rest to harness
