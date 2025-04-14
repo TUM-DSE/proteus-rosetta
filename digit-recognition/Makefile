@@ -19,9 +19,20 @@ SDSOC_KERNEL_H = ./src/host/typedefs.h
 SW_KERNEL_SRC = ./src/sw/digitrec_sw.cpp
 SW_KERNEL_H = ./src/host/typedefs.h ./src/sw/digitrec_sw.h
 
+MEM_FLAGS :=
+MEMORY := hbm
+ifeq ($(MEMORY), ddr)
+	MEM_FLAGS := --config $(shell pwd)/ddr.cfg
+else
+	MEM_FLAGS := --config $(shell pwd)/hbm.cfg
+endif
+
+FREQ := 0:650
+
 # Set opencl kernel arguments
 # OCL_KERNEL_ARGS = --max_memory_ports all --report system -I$(shell pwd)/src/
-OCL_KERNEL_ARGS = --hls.max_memory_ports all --report system -I$(shell pwd)/src/ --vivado.prop run.impl_1.strategy=Performance_EarlyBlockPlacement --config $(shell pwd)/link.cfg
+# OCL_KERNEL_ARGS = --hls.max_memory_ports all --report system -I$(shell pwd)/src/ --vivado.impl.strategies="Performance_EarlyBlockPlacement,Performance_Explore,Performance_Retiming,Performance_RefinePlacement,Congestion_SpreadLogic_high,Congestion_SpreadLogic_medium,Area_ExploreSequential" --config $(shell pwd)/link.cfg
+OCL_KERNEL_ARGS = --hls.max_memory_ports all --report system -I$(shell pwd)/src/ --kernel_frequency=$(FREQ) $(MEM_FLAGS)
 
 #-------------------------
 # Leave the rest to harness

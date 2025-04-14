@@ -21,8 +21,18 @@ SDSOC_KERNEL_H = ./src/host/typedefs.h
 SW_KERNEL_SRC = ./src/sw/rendering_sw.cpp
 SW_KERNEL_H = ./src/host/typedefs.h ./src/sw/rendering_sw.h
 
+MEM_FLAGS :=
+MEMORY := hbm
+ifeq ($(MEMORY), ddr)
+	MEM_FLAGS := --config $(shell pwd)/ddr.cfg
+else
+	MEM_FLAGS := --config $(shell pwd)/hbm.cfg
+endif
+
+FREQ := 0:650
+
 # Set opencl kernel arguments
-OCL_KERNEL_ARGS = --hls.max_memory_ports all --report_level 2 -I$(shell pwd)/src/ --config $(shell pwd)/link.cfg
+OCL_KERNEL_ARGS = --hls.max_memory_ports all --report_level 2 -I$(shell pwd)/src/ --kernel_frequency=$(FREQ) $(MEM_FLAGS)
 
 #-------------------------
 # Leave the rest to harness
