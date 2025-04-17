@@ -16,7 +16,7 @@ const int NUM_FEATURES  = 1024;
 const int NUM_SAMPLES   = 5000;
 const int NUM_TRAINING  = 4500;
 const int NUM_TESTING   = 500;
-const int STEP_SIZE     = 60000; 
+const int STEP_SIZE     = 60000;
 const int NUM_EPOCHS    = 5;
 const int DATA_SET_SIZE = NUM_FEATURES * NUM_SAMPLES;
 
@@ -26,7 +26,8 @@ const int DATA_SET_SIZE = NUM_FEATURES * NUM_SAMPLES;
   // change here to map to a different device
   // const std::string TARGET_DEVICE = "xilinx_aws-vu9p-f1-04261818_dynamic_5_0";
   //const std::string TARGET_DEVICE = "xilinx_u50_gen3x16_xdma_5_202210_1";
-  const std::string TARGET_DEVICE = "xilinx_u280_gen3x16_xdma_1_202211_1";
+  const std::string U280 = "xilinx_u280_gen3x16_xdma_1_202211_1";
+  const std::string U50 = "xilinx_u50_gen3x16_xdma_5_202210_1";
 #endif
 
 // datatypes for accelerator
@@ -62,14 +63,14 @@ const int DATA_SET_SIZE = NUM_FEATURES * NUM_SAMPLES;
   typedef ap_uint<LTYPE_WIDTH>                 LabelType;
   typedef ap_uint<VLTYPE_WIDTH>                VectorLabelType;
   const unsigned int L_VECTOR_SIZE = VLTYPE_WIDTH / LTYPE_WIDTH;
-  
+
   // datatypes for the LUT
   #define LUTOUT_TWIDTH     12
   #define LUTOUT_IWIDTH     2
   #define LUTIN_TWIDTH      12
   #define LUTIN_IWIDTH      4
-  typedef ap_ufixed<32, 20> TmpFixed; 
-  typedef ap_uint<LUTIN_TWIDTH> IdxFixed; 
+  typedef ap_ufixed<32, 20> TmpFixed;
+  typedef ap_uint<LUTIN_TWIDTH> IdxFixed;
   typedef ap_fixed<LUTIN_TWIDTH, LUTIN_IWIDTH> LutInFixed;
   typedef ap_fixed<LUTOUT_TWIDTH, LUTOUT_IWIDTH> LutOutFixed;
 #else
