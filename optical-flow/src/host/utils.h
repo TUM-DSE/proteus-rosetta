@@ -13,7 +13,8 @@ void parse_sdaccel_command_line_args(
     char** argv,
     std::string& kernelFile,
     std::string& dataPath,
-    std::string& outFile);
+    std::string& outFile,
+    std::string& fpga);
 
 void parse_sdsoc_command_line_args(
     int argc,

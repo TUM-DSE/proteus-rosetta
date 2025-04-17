@@ -50,7 +50,8 @@ int main(int argc, char *argv[])
   // sdaccel version and sdsoc/sw version have different command line options
   #ifdef OCL
     std::string kernelFile("");
-    parse_sdaccel_command_line_args(argc, argv, kernelFile, path_to_data);
+    std::string fpga("");
+    parse_sdaccel_command_line_args(argc, argv, kernelFile, path_to_data, fpga);
   #else
     parse_sdsoc_command_line_args(argc, argv, path_to_data);
   #endif
@@ -128,7 +129,7 @@ int main(int argc, char *argv[])
   
   
     // create OpenCL world
-    CLWorld spam_filter_world = CLWorld(TARGET_DEVICE, CL_DEVICE_TYPE_ACCELERATOR);
+    CLWorld spam_filter_world = CLWorld(fpga, CL_DEVICE_TYPE_ACCELERATOR);
   
     // add the bitstream file
     spam_filter_world.addProgram(kernelFile);

@@ -50,7 +50,8 @@ int main(int argc, char ** argv)
   #ifdef OCL
     // parse command line arguments for opencl version
     std::string kernelFile("");
-    parse_sdaccel_command_line_args(argc, argv, kernelFile);
+    std::string fpga("");
+    parse_sdaccel_command_line_args(argc, argv, kernelFile, fpga);
   #endif
   // sw and sdsoc version have no additional command line arguments
 
@@ -68,7 +69,7 @@ int main(int argc, char ** argv)
     LabelType* result = new LabelType[NUM_TEST];
 
     // create OpenCL world
-    CLWorld digit_rec_world = CLWorld(TARGET_DEVICE, CL_DEVICE_TYPE_ACCELERATOR);
+    CLWorld digit_rec_world = CLWorld(fpga, CL_DEVICE_TYPE_ACCELERATOR);
 
     // add the bitstream file
     digit_rec_world.addProgram(kernelFile);
