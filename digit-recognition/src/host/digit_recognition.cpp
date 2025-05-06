@@ -17,8 +17,6 @@
 #include <iomanip>
 #include <chrono>
 
-#define OCL
-
 #ifdef OCL
   // opencl harness headers
   #include "CLWorld.h"
