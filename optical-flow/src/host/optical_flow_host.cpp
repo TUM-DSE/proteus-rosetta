@@ -20,8 +20,6 @@
 #include "typedefs.h"
 #include "check_result.h"
 
-#define OCL
-
 #ifdef OCL
   // opencl harness headers
   #include "CLWorld.h"
